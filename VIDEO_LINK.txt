@@ -1,1 +1,3 @@
-TO FILL: paste an accessible link to your capstone walkthrough video here, or include Capstone_Walkthrough.mp4 instead.
+Video: Capstone_Walkthrough.mp4 (included in this ZIP, 11 min 34 s).
+GitHub repository: https://github.com/matinmazroee10/capstone-mazroee
+Note: the AWS part could not be shown because my new AWS account was still in AWS account verification (see README).

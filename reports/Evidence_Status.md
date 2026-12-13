@@ -16,6 +16,6 @@ Model version `capstone-mazroee-1.0.0` · Python 3.12 · scikit-learn 1.8.0 · d
 | Public AWS requests | **Not done** (no deployment). The same requests were checked locally: `reports/local_http_checks.txt` | `reports/aws/` |
 | Update showing a new release identity | **Not done** on AWS (no deployment) | `reports/aws/` |
 | Teardown | Not needed: no AWS resources were ever created | `reports/aws/` |
-| Video | **TO FILL**: `Capstone_Walkthrough.mp4` or `VIDEO_LINK.txt` | project root |
+| Video | Done. `Capstone_Walkthrough.mp4` (11 min 34 s): repo and commits, notebook, local dashboard, local /predict 200 and 422, GitHub Actions steps, failed PR check, monitoring plan. AWS parts not shown (account verification) | project root |
 
 Local TestClient and localhost tests check how the application behaves. They don't prove network, TLS, uptime or cloud behavior.
