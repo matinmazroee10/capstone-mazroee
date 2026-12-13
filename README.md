@@ -5,9 +5,9 @@ Predicts whether a (fictional) machine **needs service** (class 1) from five sen
 machine type, serves the frozen model through a FastAPI app with a data dashboard, and delivers it to AWS
 with GitHub Actions → Docker → ECR → S3 → EC2.
 
-- **GitHub repository:** TO FILL (e.g. https://github.com/<you>/capstone-mazroee)
-- **Deployed URL:** TO FILL (http://<EC2 public IP>) · deployed at TO FILL · torn down at TO FILL
-- **Release commit:** TO FILL · **Model version:** `capstone-mazroee-1.0.0`
+- **GitHub repository:** https://github.com/matinmazroee10/capstone-mazroee
+- **Deployed URL:** none — **AWS deployment could not be done** (see "AWS access problem" below)
+- **Release commit:** not deployed · **Model version:** `capstone-mazroee-1.0.0`
 
 ## Project layout
 | Path | What it is |
@@ -93,6 +93,18 @@ use a root access key. Plan one short session: deploy → capture evidence → r
 **6. Teardown:** in CloudShell run `python3 aws_teardown.py`, type the lab identity, and download `teardown_report.json` into `reports/aws/`. Check that EC2, EBS volumes, ECR and S3 are empty. Disable the workflow in GitHub.
 
 **7. Fill in** the TO FILL lines at the top of this README and in `reports/Evidence_Status.md`. Zip everything **except** `.venv` as **`Capstone_MazroeeMatin.zip`** and upload it.
+
+## AWS access problem (what actually happened)
+On 2026-12-12 I set up the GitHub repository and pushed the project (the GitHub Actions workflow runs the
+tests and builds/tests the Docker container on GitHub). I then tried to start the AWS part. My AWS account
+is new (Free plan, $100 credits, $0 used), and when I opened **AWS CloudShell** in us-east-2 it showed:
+"Unable to create the environment. Your account verification is in progress. This may take up to two days
+for new accounts." Because of this I **could not run `aws_setup.py`**, so no EC2, ECR, S3 or IAM resources
+were created, nothing was deployed, and there was nothing to tear down or pay for. The workflow's AWS steps
+("Authenticate to AWS" and later) fail or are skipped because the AWS variables don't exist. I did **not**
+make up any AWS results. Screenshot of the error: `reports/aws/aws_account_verification_error.png`.
+Everything up to the AWS steps is finished and tested locally (16 tests, local HTTP checks, dashboard).
+If the account finishes verification, the steps below are ready to run unchanged.
 
 ## Limitations
 Simulated data (not real equipment). One random split. The 0.50 threshold gives low recall. The demo

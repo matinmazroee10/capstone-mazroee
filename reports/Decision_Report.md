@@ -62,7 +62,7 @@ training-only validation predictions. I won't tune against this test set.
 - Tests: 16 passing (`reports/local_checks.txt`), plus a real local HTTP smoke check (`reports/local_http_checks.txt`).
 - Exact versions: Python 3.12, numpy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, joblib 1.5.3, fastapi 0.162.0, pydantic 2.14.1, uvicorn 0.54.0. The same versions were used for training, `requirements.txt`, CI and the Docker image.
 - Docker and CI: `Dockerfile` and `.github/workflows/deploy.yml` follow the course overlay: tests → build → container smoke test → OIDC → ECR (commit tag) → private S3 → EC2 via SSM → public smoke check.
-- **Execution status:** see `reports/Evidence_Status.md`. The cloud run is recorded only from real GitHub/AWS logs in `reports/aws/`.
+- **Execution status:** see `reports/Evidence_Status.md`. The code is on GitHub and the workflow runs the tests and container build there. The AWS release could **not** be run because my new AWS account was still in AWS account verification on 2026-12-12 (CloudShell refused to start), so no AWS resources were created. No cloud results are claimed.
 
 ## 9. Monitoring (`reports/monitoring_results.csv`, `monitoring_plot.png`)
 - Rule declared before comparing: flag a feature if its mean shifts by more than 0.5 training SDs, or its missing rate changes by more than 5 percentage points.
