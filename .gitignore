@@ -1,0 +1,11 @@
+**/__pycache__/
+**/*.pyc
+.venv/
+.env*
+*.zip
+.pytest_cache/
+.ipynb_checkpoints/
+aws_lab_resources.json
+github_variables.json
+teardown_report_raw.json
+make_repo.sh
