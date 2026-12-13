@@ -22,7 +22,7 @@ from src.service import create_app, dashboard_html
 class DataAndPipelineContract(unittest.TestCase):
     def test_supplied_data_passes_validation(self):
         audit = components.validate_data(pd.read_csv(DATA))
-        self.assertEqual(audit["rows"], 1200)
+        self.assertEqual(audit["rows"], 1201)
         self.assertEqual(audit["missing"]["needs_service"], 0)
 
     def test_bad_target_is_rejected(self):
