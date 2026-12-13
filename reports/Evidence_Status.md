@@ -11,7 +11,7 @@ Model version `capstone-mazroee-1.0.0` · Python 3.12 · scikit-learn 1.8.0 · d
 | Automated local test gate | Done. 16 tests OK | `reports/local_checks.txt` |
 | Source history (GitHub) | Done. https://github.com/matinmazroee10/capstone-mazroee (several commits with clear messages) | `reports/aws/` |
 | Container build/run in CI | GitHub Actions runs the tests, builds the image and smoke-tests the container (see screenshot) | `reports/aws/` |
-| Failed check that blocked deployment | **TO FILL**: PR with a failing test; deploy steps skipped | `reports/aws/` |
+| Failed check that blocked deployment | Done. PR #1 (branch `failing-check-demo`) changed a test to expect 1201 rows → "Run application contracts" FAILED (1200 != 1201); build, container and all AWS steps were skipped. PR closed without merging | `reports/aws/` |
 | Successful release (ECR tag, S3 prefix, EC2) | **Not done**: AWS account still in verification, so `aws_setup.py` could not run | `reports/aws/` |
 | Public AWS requests | **Not done** (no deployment). The same requests were checked locally: `reports/local_http_checks.txt` | `reports/aws/` |
 | Update showing a new release identity | **Not done** on AWS (no deployment) | `reports/aws/` |
