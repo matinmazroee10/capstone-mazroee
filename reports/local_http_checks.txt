@@ -1,0 +1,14 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "release": {
+    "commit": "local"
+  },
+  "prediction": {
+    "prediction": 0,
+    "label": "routine",
+    "probability_needs_service": 0.11783766284143661,
+    "threshold": 0.5,
+    "model_version": "capstone-mazroee-1.0.0"
+  },
+  "checks": "PASS"
+}

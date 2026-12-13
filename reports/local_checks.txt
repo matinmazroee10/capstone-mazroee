@@ -1,0 +1,24 @@
+
+/home/claude/cap312/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_bad_target_is_rejected (test_contract.DataAndPipelineContract.test_bad_target_is_rejected) ... ok
+test_out_of_range_value_is_rejected (test_contract.DataAndPipelineContract.test_out_of_range_value_is_rejected) ... ok
+test_record_id_and_target_are_not_features (test_contract.DataAndPipelineContract.test_record_id_and_target_are_not_features) ... ok
+test_saved_split_matches_reproduced_split (test_contract.DataAndPipelineContract.test_saved_split_matches_reproduced_split) ... ok
+test_split_is_disjoint_and_stratified (test_contract.DataAndPipelineContract.test_split_is_disjoint_and_stratified) ... ok
+test_supplied_data_passes_validation (test_contract.DataAndPipelineContract.test_supplied_data_passes_validation) ... ok
+test_bundle_has_pipeline_and_metadata (test_contract.SavedRelease.test_bundle_has_pipeline_and_metadata) ... ok
+test_fresh_process_reload_agrees_with_expected_prediction (test_contract.SavedRelease.test_fresh_process_reload_agrees_with_expected_prediction) ... ok
+test_dashboard_escapes_text (test_contract.ServiceContract.test_dashboard_escapes_text) ... ok
+test_dashboard_shows_saved_values (test_contract.ServiceContract.test_dashboard_shows_saved_values) ... ok
+test_health_and_model_info_share_version (test_contract.ServiceContract.test_health_and_model_info_share_version) ... ok
+test_invalid_requests_are_rejected_with_422 (test_contract.ServiceContract.test_invalid_requests_are_rejected_with_422) ... ok
+test_nan_is_rejected (test_contract.ServiceContract.test_nan_is_rejected) ... ok
+test_nulls_are_accepted (test_contract.ServiceContract.test_nulls_are_accepted) ... ok
+test_prediction_agrees_with_direct_pipeline (test_contract.ServiceContract.test_prediction_agrees_with_direct_pipeline) ... ok
+test_serving_never_trains (test_contract.ServiceContract.test_serving_never_trains) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.539s
+
+OK

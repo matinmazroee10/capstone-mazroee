@@ -1,0 +1,226 @@
+{
+  "model_version": "capstone-mazroee-1.0.0",
+  "selected_candidate": "logistic_C1",
+  "features": [
+    "temperature_c",
+    "vibration_mm_s",
+    "pressure_kpa",
+    "hours_since_service",
+    "load_percent",
+    "machine_type"
+  ],
+  "target": "needs_service",
+  "positive_class": 1,
+  "class_meanings": {
+    "0": "routine",
+    "1": "needs service"
+  },
+  "threshold": 0.5,
+  "selection_metric": "mean 3-fold training CV ROC-AUC (exact ties -> earlier candidate in the list)",
+  "seed": 81,
+  "split": {
+    "method": "stratified train_test_split",
+    "train_rows": 900,
+    "test_rows": 300
+  },
+  "dataset_filename": "capstone_default.csv",
+  "dataset_sha256": "3743b8103ec702b1c96093264ed1dbab158458749e8152baa701caf4cb9b9ad2",
+  "audit": {
+    "rows": 1200,
+    "columns": 8,
+    "missing": {
+      "record_id": 0,
+      "temperature_c": 36,
+      "vibration_mm_s": 36,
+      "pressure_kpa": 36,
+      "hours_since_service": 36,
+      "load_percent": 36,
+      "machine_type": 36,
+      "needs_service": 0
+    },
+    "duplicate_rows_ignoring_id": 0,
+    "target_counts": {
+      "0": 980,
+      "1": 220
+    },
+    "observed_ranges": {
+      "temperature_c": [
+        30.37,
+        98.07
+      ],
+      "vibration_mm_s": [
+        0.031,
+        14.795
+      ],
+      "pressure_kpa": [
+        137.04,
+        489.29
+      ],
+      "hours_since_service": [
+        0.7,
+        2595.1
+      ],
+      "load_percent": [
+        20.14,
+        99.97
+      ]
+    }
+  },
+  "cv_summary": [
+    {
+      "candidate": "dummy_prior",
+      "mean_cv_roc_auc": 0.5,
+      "sd_cv_roc_auc": 0.0
+    },
+    {
+      "candidate": "logistic_C0.1",
+      "mean_cv_roc_auc": 0.8084,
+      "sd_cv_roc_auc": 0.0157
+    },
+    {
+      "candidate": "logistic_C1",
+      "mean_cv_roc_auc": 0.809,
+      "sd_cv_roc_auc": 0.0149
+    },
+    {
+      "candidate": "tree_depth3",
+      "mean_cv_roc_auc": 0.6514,
+      "sd_cv_roc_auc": 0.0341
+    },
+    {
+      "candidate": "tree_depth6",
+      "mean_cv_roc_auc": 0.6808,
+      "sd_cv_roc_auc": 0.0256
+    },
+    {
+      "candidate": "forest_leaf2",
+      "mean_cv_roc_auc": 0.7337,
+      "sd_cv_roc_auc": 0.0102
+    },
+    {
+      "candidate": "forest_leaf10",
+      "mean_cv_roc_auc": 0.7625,
+      "sd_cv_roc_auc": 0.0106
+    }
+  ],
+  "training_summary": {
+    "rows": 900,
+    "class_counts": {
+      "0": 735,
+      "1": 165
+    },
+    "positive_rate": 0.1833,
+    "numeric": {
+      "temperature_c": {
+        "count": 875,
+        "missing": 25,
+        "mean": 64.91,
+        "sd": 11.96,
+        "min": 30.37,
+        "median": 64.56,
+        "max": 97.96
+      },
+      "vibration_mm_s": {
+        "count": 872,
+        "missing": 28,
+        "mean": 2.69,
+        "sd": 1.96,
+        "min": 0.07,
+        "median": 2.27,
+        "max": 14.79
+      },
+      "pressure_kpa": {
+        "count": 875,
+        "missing": 25,
+        "mean": 277.61,
+        "sd": 47.33,
+        "min": 141.06,
+        "median": 277.97,
+        "max": 489.29
+      },
+      "hours_since_service": {
+        "count": 867,
+        "missing": 33,
+        "mean": 1317.2,
+        "sd": 758.21,
+        "min": 4.5,
+        "median": 1345.9,
+        "max": 2594.5
+      },
+      "load_percent": {
+        "count": 881,
+        "missing": 19,
+        "mean": 59.29,
+        "sd": 23.12,
+        "min": 20.14,
+        "median": 58.67,
+        "max": 99.97
+      }
+    },
+    "temperature_histogram": {
+      "counts": [
+        9,
+        57,
+        135,
+        222,
+        218,
+        157,
+        55,
+        22
+      ],
+      "edges": [
+        30.37,
+        38.82,
+        47.27,
+        55.72,
+        64.16,
+        72.61,
+        81.06,
+        89.51,
+        97.96
+      ]
+    },
+    "service_rate_by_machine_type": {
+      "compressor": {
+        "rows": 221,
+        "rate": 0.2262
+      },
+      "fan": {
+        "rows": 299,
+        "rate": 0.1906
+      },
+      "pump": {
+        "rows": 350,
+        "rate": 0.1514
+      }
+    },
+    "population": "Training partition (900 rows) of a fictional equipment simulation"
+  },
+  "final_test": {
+    "n": 300,
+    "positive_cases": 55,
+    "threshold": 0.5,
+    "roc_auc": 0.7979962894248608,
+    "accuracy": 0.84,
+    "precision": 0.64,
+    "recall": 0.2909090909090909,
+    "f1": 0.4,
+    "log_loss": 0.3843235357950854,
+    "confusion_matrix": {
+      "tn": 236,
+      "fp": 9,
+      "fn": 39,
+      "tp": 16
+    }
+  },
+  "trained_at_utc": "2026-12-12T06:54:01Z",
+  "versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "joblib": "1.5.3",
+    "fastapi": "0.162.0",
+    "pydantic": "2.14.1"
+  }
+}

@@ -1,0 +1,11 @@
+feature,reference_mean,current_mean,standardized_mean_shift,missing_rate_change,review_flag,batch
+temperature_c,64.915,65.317,0.034,0.009,False,A: held-out rows (real)
+vibration_mm_s,2.691,2.684,-0.004,-0.004,False,A: held-out rows (real)
+pressure_kpa,277.614,275.453,-0.046,0.009,False,A: held-out rows (real)
+hours_since_service,1317.195,1339.616,0.03,-0.027,False,A: held-out rows (real)
+load_percent,59.291,62.287,0.13,0.036,False,A: held-out rows (real)
+temperature_c,64.915,73.317,0.703,0.009,True,B: synthetic shift
+vibration_mm_s,2.691,2.625,-0.034,0.096,True,B: synthetic shift
+pressure_kpa,277.614,275.453,-0.046,0.009,False,B: synthetic shift
+hours_since_service,1317.195,1339.616,0.03,-0.027,False,B: synthetic shift
+load_percent,59.291,62.287,0.13,0.036,False,B: synthetic shift
